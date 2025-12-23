@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow mx-auto max-w-600">
+        <div class="card-header bg-success text-white text-center">
+            <h4>Add Treatment for {{ appointment[1] }}</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Diagnosis</label>
+                    <textarea name="diagnosis" class="form-control" required></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Prescription</label>
+                    <textarea name="prescription" class="form-control"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Notes</label>
+                    <textarea name="notes" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="btn btn-success w-100">Save</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

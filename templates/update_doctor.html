@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow mx-auto max-w-500">
+        <div class="card-header bg-warning text-dark text-center">
+            <h4>Update Doctor Profile</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <input type="text" name="name" value="{{ doctor[1] }}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" value="{{ doctor[2] }}" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Specialization</label>
+                    <input type="text" name="specialization" value="{{ doctor[4] }}" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Department</label>
+                    <select name="department_id" class="form-select" required>
+                        <option value="">-- Select department --</option>
+                        {% for d in departments %}
+                        {# handle dict-like or tuple rows #}
+                        {% if d.get is defined %}
+                        <option value="{{ d['id'] }}" {% if doctor.get('department_id')==d['id'] %}selected{% endif %}>
+                            {{ d['name'] }}
+                        </option>
+                        {% else %}
+                        <option value="{{ d[0] }}" {% if doctor[5]==d[0] %}selected{% endif %}>{{ d[1] }}</option>
+                        {% endif %}
+                        {% endfor %}
+                    </select>
+                    {% if departments|length == 0 %}
+                    <small class="text-muted">No departments found. <a href="{{ url_for('admin.add_department') }}">Add
+                            department</a></small>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn btn-warning w-100">Update</button>
+            </form>
+        </div>
+        <div class="card-footer text-center">
+            <a href="{{ url_for('admin.view_doctors') }}" class="text-decoration-none">Back to Doctor List</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

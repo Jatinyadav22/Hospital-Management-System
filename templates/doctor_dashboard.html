@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 fw-bold text-primary">Doctor Dashboard</h2>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="text-center mb-3">
+        <h5 class="mb-1"> {{ doctor['name'] if doctor else 'Unknown' }}</h5>
+        <p class="mb-0 text-muted">
+            Department: {{ doctor['department_name'] if doctor and doctor['department_name'] else 'Not assigned' }}
+        </p>
+    </div>
+
+    <!-- Tabs Navigation -->
+    <ul class="nav nav-tabs" id="doctorTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-semibold" id="appointments-tab" data-bs-toggle="tab"
+                data-bs-target="#appointments" type="button" role="tab">
+                🩺 Appointments
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-semibold" id="history-tab" data-bs-toggle="tab" data-bs-target="#history"
+                type="button" role="tab">
+                📜 Patient History
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-semibold" id="availability-tab" data-bs-toggle="tab"
+                data-bs-target="#availability" type="button" role="tab">
+                🕒 Availability
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Contents -->
+    <div class="tab-content mt-4" id="doctorTabsContent">
+
+        <!-- 🩺 Appointments TAB -->
+        <div class="tab-pane fade show active" id="appointments" role="tabpanel" aria-labelledby="appointments-tab">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold">Your Appointments</div>
+                <div class="card-body">
+                    {% if appointments %}
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Patient</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for a in appointments %}
+                                <tr>
+                                    <td>{{ a[0] }}</td>
+                                    <td>{{ a[1] }}</td>
+                                    <td>{{ a[2] }}</td>
+                                    <td>{{ a[3] }}</td>
+                                    <td>
+                                        <span class="badge 
+                                            {% if a[4] == 'Completed' %} bg-success
+                                            {% elif a[4] == 'Cancelled' %} bg-danger
+                                            {% else %} bg-warning text-dark {% endif %}">
+                                            {{ a[4] }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('doctor.treatment', appointment_id=a[0]) }}"
+                                            class="btn btn-sm btn-success">Add Treatment</a>
+                                        <a href="{{ url_for('doctor.update_status', appointment_id=a[0], status='Completed') }}"
+                                            class="btn btn-sm btn-outline-success">✔</a>
+                                        <a href="{{ url_for('doctor.update_status', appointment_id=a[0], status='Cancelled') }}"
+                                            class="btn btn-sm btn-outline-danger">✖</a>
+                                        <a href="{{ url_for('doctor.patient_history', patient_id=a[5]) }}"
+                                            class="btn btn-sm btn-secondary">View History</a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No appointments assigned yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- 📜 Patient History TAB -->
+        <div class="tab-pane fade" id="history" role="tabpanel" aria-labelledby="history-tab">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white fw-bold">Patient Medical History</div>
+                <div class="card-body">
+                    {% if history and history|length > 0 %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Patient</th>
+                                    <th>Diagnosis</th>
+                                    <th>Prescription</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for h in history %}
+                                <tr>
+                                    <td>{{ h['date'] }}</td>
+                                    <td>{{ h['time'] }}</td>
+                                    <td>{{ h['patient_name'] }}</td>
+                                    <td>{{ h['diagnosis'] or 'N/A' }}</td>
+                                    <td>{{ h['prescription'] or 'N/A' }}</td>
+                                    <td>{{ h['notes'] or 'N/A' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-muted">No treatment history available yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <!-- 🕒 Availability TAB -->
+        <div class="tab-pane fade" id="availability" role="tabpanel" aria-labelledby="availability-tab">
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary text-white fw-bold">Update Availability</div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('doctor.availability') }}">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Enter next 7 days schedule</label>
+                            <textarea name="availability" class="form-control" rows="5"
+                                placeholder="e.g. Mon: 9 AM - 1 PM&#10;Tue: 10 AM – 2 PM">{{ doctor[availability] if doctor else '' }}</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Availability</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- End Tab Content -->
+
+</div>
+{% endblock %}

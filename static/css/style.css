@@ -1,0 +1,185 @@
+/* style.css
+   Single stylesheet for all templates (moved from inline styles).
+   Keeps classes and Bootstrap compatibility; no changes to HTML keywords.
+*/
+
+/* ---------- Variables & base ---------- */
+:root{
+  --bg:#f6f7fb;
+  --surface:#ffffff;
+  --muted:#6c757d;
+  --text:#222831;
+  --primary:#234e8a;
+  --accent:#0d6efd;
+  --glass: rgba(20, 33, 61, 0.04);
+  --radius:10px;
+  --card-shadow: 0 10px 30px rgba(35,78,138,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  padding:0;
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, var(--bg) 0%, #eef2f7 100%);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:15px;
+}
+
+/* ---------- Container ---------- */
+.container, .container-fluid {
+  max-width:1180px;
+  margin: 24px auto;
+  padding-left:18px;
+  padding-right:18px;
+}
+
+/* ---------- Navbar / Top ---------- */
+.navbar.bg-gradient {
+  background: linear-gradient(to right, #007bff, #6610f2);
+  border-radius: 8px;
+  padding: .45rem 1rem;
+  box-shadow: 0 8px 28px rgba(11,31,70,0.07);
+}
+.navbar .navbar-brand {
+  font-weight:700;
+  color:#000 !important;
+}
+.navbar .nav-link {
+  color: rgba(11, 0, 0, 0.92) !important;
+  font-weight:600;
+}
+.navbar .nav-link:hover { text-decoration:underline; }
+
+/* ensure toggler contrasts */
+.navbar .navbar-toggler { border-color: rgba(255,255,255,0.14); }
+
+/* ---------- Cards ---------- */
+.card, .card.shadow, .card.shadow-sm {
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(35,78,138,0.04);
+  background: var(--surface);
+}
+.card-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.card-body { padding:16px; }
+.card-footer { padding:12px 16px; }
+
+/* utility max widths used where inline styles existed */
+.max-w-500 { max-width:500px; }
+.max-w-600 { max-width:600px; }
+.mx-auto { margin-left:auto !important; margin-right:auto !important; }
+
+/* ---------- Typography ---------- */
+h1,h2,h3,h4,h5,h6 { margin:0 0 8px 0; color:var(--text); }
+.text-muted { color:var(--muted) !important; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  border-radius:8px;
+  font-weight:600;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  padding:8px 12px;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-outline-primary { border-color: rgba(35,78,138,0.14); color:var(--primary); background:transparent; }
+
+/* small buttons */
+.btn-sm { padding:6px 10px; }
+
+/* ---------- Forms ---------- */
+.form-control, .form-select, textarea.form-control {
+  border-radius:8px;
+  border:1px solid rgba(30,34,40,0.06);
+  padding:10px 12px;
+  box-shadow:none;
+}
+.form-control:focus, .form-select:focus, textarea.form-control:focus {
+  border-color: rgba(13,110,253,0.36);
+  box-shadow: 0 8px 20px rgba(13,110,253,0.06);
+}
+
+/* ---------- Tables ---------- */
+.table {
+  border-collapse:collapse;
+  width:100%;
+  background:transparent;
+  margin-bottom:0;
+}
+.table thead th { font-weight:700; }
+.table thead.table-dark { background:linear-gradient(90deg, #2b3f66, #1b2b4a); color:#fff; }
+.table.table-striped tbody tr:nth-of-type(odd){ background: rgba(0,0,0,0.01); }
+.table-responsive { overflow-x:auto; }
+
+/* badges */
+.badge { border-radius:999px; padding:.35em .65em; font-weight:700; }
+
+/* Alerts */
+.alert { border-radius:8px; }
+
+/* ---------- Utilities used in templates ---------- */
+.text-center { text-align:center; }
+.mt-4 { margin-top:1rem; }
+.mt-5 { margin-top:1.6rem; }
+.mb-3 { margin-bottom:.8rem; }
+.mb-4 { margin-bottom:1rem; }
+.mb-0 { margin-bottom:0; }
+.me-2 { margin-right:.5rem !important; }
+.me-3 { margin-right:1rem !important; }
+.p-0 { padding:0 !important; }
+.w-100 { width:100% !important; }
+.d-flex { display:flex; }
+.justify-content-between { justify-content:space-between; }
+.align-items-center { align-items:center; }
+.flex-wrap { flex-wrap:wrap; }
+.gap-2 { gap:.5rem; }
+
+/* small helpers */
+.small { font-size:.9rem; color:var(--muted); }
+.center { text-align:center; }
+
+/* footer styling moved from inline */
+.site-footer, footer.text-center.text-white {
+  background:#111;
+  color:#fff;
+  padding:14px 0;
+  margin-top:28px;
+  border-radius:8px;
+  text-align:center;
+}
+
+/* remove default anchor styles in card footers */
+.card-footer a { color:var(--primary); text-decoration:none; }
+
+/* responsive */
+@media (max-width:880px){
+  .container, .container-fluid { padding-left:12px; padding-right:12px; }
+  .max-w-500, .max-w-600 { width:100%; max-width:100%; }
+}
+
+/* keep bootstrap icons / classes consistent */
+.table-dark th, .table-dark td { color: #fff; }
+
+/* ensure links inside buttons show correct color */
+.btn a { color:inherit; text-decoration:none; }
+
+/* ensure hidden small inline styles removed previously are handled */
+.bg-primary { background-color: #0d6efd !important; color: #fff !important; }
+.bg-success { background-color: #198754 !important; color: #fff !important; }
+.bg-info { background-color: #0dcaf0 !important; color: #fff !important; }
+.bg-secondary { background-color: #6c757d !important; color: #fff !important; }
+.bg-dark { background-color: #212529 !important; color: #fff !important; }
+.bg-warning { background-color: #ffc107 !important; color: #000 !important; }
+
+/* small safety overrides for icons/buttons that used inline styles */
+a.btn-outline-warning, .btn-outline-warning { border-color: rgba(255,193,7,0.2); color: #e6a600; background:transparent; }

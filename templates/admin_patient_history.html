@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-3">Patient History — {{ patient['name'] }}</h2>
+  <p><strong>Email:</strong> {{ patient['email'] }} &nbsp; <strong>Contact:</strong> {{ patient['contact'] }}</p>
+
+  {% if rows %}
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-dark">
+        <tr>
+          <th>Appt ID</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Doctor</th>
+          <th>Status</th>
+          <th>Diagnosis</th>
+          <th>Prescription</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r['appointment_id'] }}</td>
+          <td>{{ r['date'] }}</td>
+          <td>{{ r['time'] }}</td>
+          <td>{{ r['doctor_name'] }}</td>
+          <td>{{ r['status'] }}</td>
+          <td>{{ r['diagnosis'] or '-' }}</td>
+          <td>{{ r['prescription'] or '-' }}</td>
+          <td>{{ r['notes'] or '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted">No history found for this patient.</p>
+  {% endif %}
+</div>
+{% endblock %}

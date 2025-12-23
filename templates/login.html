@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - HMS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+      <h2 class="text-center mb-4">Hospital Management System</h2>
+      <form method="POST" action="/login" class="card p-4 mx-auto max-w-500">
+          <div class="mb-3">
+              <label>Role:</label>
+              <select name="role" class="form-select" required>
+                  <option value="admin">Admin</option>
+                  <option value="doctor">Doctor</option>
+                  <option value="patient">Patient</option>
+              </select>
+          </div>
+
+          <div class="mb-3">
+              <label>Email/Username:</label>
+              <input type="text" name="email" class="form-control" required>
+          </div>
+
+          <div class="mb-3">
+              <label>Password:</label>
+              <input type="password" name="password" class="form-control" required>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Login</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('register') }}">Register</a>
+          </div>
+      </form>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <p class="{{ category }} mt-3 small">{{ message }}</p>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    </div>
+</body>
+</html>

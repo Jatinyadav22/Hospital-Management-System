@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <h2 class="text-center mb-4 fw-bold">Admin Dashboard</h2>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-5 text-center">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Doctors</h5>
+                    <h2 class="fw-bold">{{ doctors }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Patients</h5>
+                    <h2 class="fw-bold">{{ patients }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Appointments</h5>
+                    <h2 class="fw-bold">{{ total_appointments }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Controls -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <a href="{{ url_for('admin.view_doctors') }}" class="btn btn-outline-dark me-2">
+                <i class="bi bi-person-badge"></i> Manage Doctors
+            </a>
+            <a href="{{ url_for('admin.add_doctor') }}" class="btn btn-outline-primary me-2">
+                <i class="bi bi-person-plus"></i> Add Doctor
+            </a>
+            <a href="{{ url_for('admin.view_patients') }}" class="btn btn-outline-success">
+                <i class="bi bi-people"></i> Manage Patients
+            </a>
+        </div>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+
+    <!-- Appointments Table -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Recent Appointments</h5>
+            <span class="badge bg-secondary">{{ total_appointments }}</span>
+        </div>
+        <div class="card-body p-0">
+            {% if appointments %}
+            <div class="table-responsive">
+                <table class="table table-striped align-middle mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Doctor</th>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for a in appointments %}
+                        <tr>
+                            <td>{{ a[0] }}</td>
+                            <td>{{ a[1] }}</td>
+                            <td>{{ a[2] }}</td>
+                            <td>{{ a[3] }}</td>
+                            <td>{{ a[4] }}</td>
+                            <td>
+                                <span class="badge 
+                                    {% if a[5] == 'Completed' %} bg-success 
+                                    {% elif a[5] == 'Pending' %} bg-warning text-dark 
+                                    {% else %} bg-secondary {% endif %}">
+                                    {{ a[5] }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="p-4 text-center text-muted">
+                <i class="bi bi-calendar-x display-6 d-block mb-3"></i>
+                No appointments available.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
